@@ -1,0 +1,25 @@
+# LVGL simulator: recreated with sim\setup_simulator.ps1
+simulator/
+
+# Build and local files
+build.log
+*.binlog
+.vs/
+tests/out/
+tools/.venv/
+
+# Firmware: copy of app/ made by the build script, and build folder
+firmware/gad/src/
+firmware/build/
+
+# Real device passwords (the template is firmware/gad/secrets.example.h)
+firmware/gad/secrets.h
+firmware/secrets.h
+
+# Discord bot: dependencies, build and local wrangler secrets
+bot/node_modules/
+bot/dist/
+bot/.wrangler/
+bot/.dev.vars
+
+__pycache__/

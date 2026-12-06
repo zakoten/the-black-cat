@@ -1,0 +1,22 @@
+# Worker configuration on Cloudflare (free plan).
+# Secrets are NOT here: they are set with "npx wrangler secret put NAME" (you type them):
+#   MQTT_PASS           password dell'utente "bot" su EMQX
+# The ids below are not secrets (Discord shows them to anyone using the bot).
+name = "gad-bot"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+MQTT_URL = "wss://xc6f0931.ala.eu-central-1.emqxsl.com:8084/mqtt"
+MQTT_USER = "bot"
+DISCORD_APP_ID = ""        # to fill in: Discord Developer Portal > your app > Application ID
+DISCORD_PUBLIC_KEY = ""    # to fill in: same page, Public Key
+
+[[kv_namespaces]]
+binding = "KV"
+id = ""                    # to fill in: printed by "npx wrangler kv namespace create gad-bot"
+
+# Nightly backup at 3:55 Italian time (see nightlyBackup in src/index.js).
+# Two UTC times because Cloudflare does not know daylight saving: only one of them works.
+[triggers]
+crons = ["55 1 * * *", "55 2 * * *"]
